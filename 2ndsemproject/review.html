@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineDhar - Movie Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Additional styles for review page */
+        .media-container {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .media-poster {
+            flex: 0 0 300px;
+        }
+        
+        .media-poster img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .media-info {
+            flex: 1;
+        }
+        
+        .media-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        
+        .media-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .media-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .rating-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f5c518;
+            margin-right: 10px;
+        }
+        
+        .rating-count {
+            color: #aaa;
+        }
+        
+        .media-plot {
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .credits-section {
+            margin-bottom: 30px;
+        }
+        
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+        
+        .credit-item {
+            margin-bottom: 15px;
+        }
+        
+        .credit-role {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .credit-name {
+            font-weight: 500;
+        }
+        
+        .reviews-section {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        
+        .review-form {
+            margin-top: 30px;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .review-form h3 {
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+        }
+        
+        .submit-review {
+            background: #f5c518;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .submit-review:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+        
+        .reviews-list {
+            margin-top: 30px;
+        }
+        
+        .review-item {
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .review-author {
+            font-weight: bold;
+        }
+        
+        .review-rating {
+            color: #f5c518;
+        }
+        
+        .review-date {
+            color: #aaa;
+            font-size: 0.8rem;
+        }
+        
+        .review-content {
+            line-height: 1.6;
+        }
+        
+        .login-prompt {
+            text-align: center;
+            padding: 20px;
+            background: #2a2a2a;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Login to CineDhar</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <div class="register-prompt">
+                    Don't have an account? <button type="button" id="registerBtn">Register Now</button>
+                </div>
+            </form>
+            <div id="loginMessage"></div>
+        </div>
+    </div>
+    
+    <div class="container">
+       
+        <nav class="top-nav">
+            <div class="logo">
+            <a href="index.html"><h1>CineDhar</h1></a>
+        </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="movies.html"><i class="fas fa-film"></i> Movies</a></li>
+                <li><a href="tvshows.html"><i class="fas fa-tv"></i> TV Shows</a></li>
+                <li><a href="toprated.html"><i class="fas fa-star"></i> Top Rated</a></li>
+                <!-- <li><a href="comingsoon.html"><i class="fas fa-calendar"></i> Coming Soon</a></li> -->
+                <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <button id="loginBtn" class="auth-btn">Login</button>
+                <button id="logoutBtn" class="auth-btn" style="display: none;">Logout</button>
+                <div class="user-profile" style="display: none;">
+                    <img src="https://via.placeholder.com/40" alt="User">
+                    <span id="usernameDisplay"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search movies..." id="searchInput">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="media-container">
+                    <div class="media-poster">
+                    <img src="https://th.bing.com/th?id=OIF.fRQM058%2f3h9scTGMGAYgbQ&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Movie Poster" id="mediaPoster">
+                    </div>
+                    <div class="media-info">
+                        <h1 class="media-title" id="mediaTitle">Oppenheimer</h1>
+                        <div class="media-meta">
+                            <span id="mediaYear">2023</span>
+                            <span id="mediaRuntime">180 min</span>
+                            <span id="mediaRating">R</span>
+                        </div>
+                        <div class="media-rating">
+                            <span class="rating-value" id="mediaRatingValue">8.6</span>
+                            <span class="rating-count" id="mediaRatingCount">500K ratings</span>
+                        </div>
+                        <div class="media-plot" id="mediaPlot">
+                            The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.
+                        </div>
+                        <div class="credits-section">
+                            <h3>Credits</h3>
+                            <div class="credits-grid">
+                                <div class="credit-item">
+                                    <div class="credit-role">Director</div>
+                                    <div class="credit-name" id="mediaDirector">Christopher Nolan</div>
+                                </div>
+                                <div class="credit-item">
+                                    <div class="credit-role">Writers</div>
+                                    <div class="credit-name" id="mediaWriters">Christopher Nolan, Kai Bird, Martin Sherwin</div>
+                                </div>
+                                <div class="credit-item">
+                                    <div class="credit-role">Stars</div>
+                                    <div class="credit-name" id="mediaStars">Cillian Murphy, Emily Blunt, Matt Damon</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-section">
+                    <h2>User Reviews</h2>
+                    
+                    <div id="reviewFormContainer">
+                        <!-- Review form will be inserted here if user is logged in -->
+                    </div>
+                    
+                    <div class="reviews-list" id="reviewsList">
+                        <!-- Existing reviews will be loaded here -->
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div>
+                                    <span class="review-author">MovieFan123</span>
+                                    <span class="review-rating">★★★★★</span>
+                                </div>
+                                <span class="review-date">August 15, 2023</span>
+                            </div>
+                            <div class="review-content">
+                                Nolan's masterpiece! Cillian Murphy delivers a career-defining performance as Oppenheimer. The cinematography and score are breathtaking. This is not just a biopic - it's a profound meditation on scientific discovery and its moral consequences.
+                            </div>
+                        </div>
+                        
+                        <div class="review-item">
+                            <div class="review-header">
+                                <div>
+                                    <span class="review-author">CinemaLover</span>
+                                    <span class="review-rating">★★★★☆</span>
+                                </div>
+                                <span class="review-date">August 10, 2023</span>
+                            </div>
+                            <div class="review-content">
+                                Incredible performances all around, especially from Murphy and Downey Jr. The film is visually stunning and the tension builds masterfully. It's a bit long though, and some scenes could have been tighter.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer Section -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>About CineDhar</h3>
+                        <p>Your ultimate destination for movie reviews, ratings, and recommendations.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="movies.html">Movies</a></li>
+                            <li><a href="tvshows.html">TV Shows</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Connect With Us</h3>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2023 CineDhar. All Rights Reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Include JavaScript files -->
+    <!-- <script src="auth.js"></script> -->
+    <script src="review.js"></script>
+</body>
+</html>

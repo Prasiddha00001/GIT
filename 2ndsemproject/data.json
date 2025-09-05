@@ -1,0 +1,258 @@
+{
+    "mostViewed": [
+        {
+            "id": "oppenheimer",
+            "title": "Oppenheimer",
+            "year": 2023,
+            "rating": 8.6,
+            "description": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+            "image": "oppenheimer.jpg"
+        },
+        {
+            "id": "the-dark-knight",
+            "title": "The Dark Knight",
+            "year": 2008,
+            "rating": 9.0,
+            "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "everything-everywhere-all-at-once",
+            "title": "Everything Everywhere All at Once",
+            "year": 2022,
+            "rating": 8.8,
+            "description": "A middle-aged Chinese immigrant is swept up into an insane adventure in which she alone can save existence by exploring other universes connecting with the lives she could have led.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "breaking-bad",
+            "title": "Breaking Bad",
+            "year": "2008-2013",
+            "rating": 9.5,
+            "description": "A chemistry teacher diagnosed with inoperable lung cancer turns to manufacturing and selling methamphetamine to secure his family's future.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYmQ4YWMxYjUtNjZmYi00MDQ1LWFjMjMtNjA5ZDdiYjdiODU5XkEyXkFqcGdeQXVyMTMzNDExODE5.V1_FMjpg_UX1000.jpg"
+        }
+    ],
+    "popularMovies": [
+        {
+            "id": "oppenheimer",
+            "title": "Oppenheimer",
+            "year": 2023,
+            "rating": 8.6,
+            "genre": ["Biography", "Drama", "History"],
+            "description": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+            "image": "oppenheimer.jpg"
+        },
+        {
+            "id": "पशुपति प्रसाद",
+            "title": "पशुपति प्रसाद",
+            "year": 2016,
+            "rating": 8.6,
+            "genre": ["Romance", "Drama", "Comedy"],
+            "description": "A man inherits his parents' debts after they die in an earthquake. Determined to repay the debts, he travels to Kathmandu to find work.",
+            "image": "https://upload.wikimedia.org/wikipedia/en/a/a7/Pashupati_Prasad_poster.jpg"
+        },
+        {
+            "id": "छक्का पन्जा ४",
+            "title": "छक्का पन्जा ४",
+            "year": 2024,
+            "rating": 5.4,
+            "genre": ["Romance", "Drama", "Comedy"],
+            "description": "A powerful man manipulates his way into politics. Over time, transformative experiences guide him towards a more ethical path, shifting his motivations and actions in a righteous direction.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYTJiNzgyYzAtYzMzZi00NWRlLWEyZjMtOTM5NmFiODA2MzM4XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "पूर्णबहादुरको सारङ्गी",
+            "title": "पूर्णबहादुरको सारङ्गी",
+            "year": 2024,
+            "rating": 8.9,
+            "genre": ["Romance", "Drama", "Comedy"],
+            "description": "A struggling single father battles poverty, using his musical talents to support and inspire his son. Together, they persevere through hardship, fueled by the father's dream of a better life.",
+            "image": "https://m.media-amazon.com/images/M/MV5BNzY4NDhkZDMtNmZhZC00YWZlLTkwZmUtZDdhNDk1OTI5NzRhXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "the-batman",
+            "title": "The Batman",
+            "year": 2022,
+            "rating": 7.9,
+            "genre": ["Action", "Crime", "Drama"],
+            "description": "When a sadistic serial killer begins murdering key political figures in Gotham, Batman is forced to investigate the city's hidden corruption and question his family's involvement.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMDdmMTBiNTYtMDIzNi00NGVlLWIzMDYtZTk3MTQ3NGQxZGEwXkEyXkFqcGdeQXVyMzMwOTU5MDk@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "barbie",
+            "title": "Barbie",
+            "year": 2023,
+            "rating": 7.0,
+            "genre": ["Comedy", "Adventure", "Fantasy"],
+            "description": "Barbie suffers a crisis that leads her to question her world and her existence.",
+            "image": "https://m.media-amazon.com/images/M/MV5BNjU3N2QxNzYtMjk1NC00MTc4LTk1NTQtMmUxNTljM2I0NDA5XkEyXkFqcGdeQXVyODE5NzE3OTE@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "everything-everywhere-all-at-once",
+            "title": "Everything Everywhere All at Once",
+            "year": 2022,
+            "rating": 8.8,
+            "genre": ["Action", "Adventure", "Comedy"],
+            "description": "A middle-aged Chinese immigrant is swept up into an insane adventure in which she alone can save existence by exploring other universes connecting with the lives she could have led.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYTdiOTIyZTQtNmQ1OS00NjZlLWIyMTgtYzk5Y2M3ZDVmMDk1XkEyXkFqcGdeQXVyMTAzMDg4NzU0._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "john-wick-4",
+            "title": "John Wick: Chapter 4",
+            "year": 2023,
+            "rating": 8.0,
+            "genre": ["Action", "Crime", "Thriller"],
+            "description": "John Wick uncovers a path to defeating The High Table. But before he can earn his freedom, Wick must face off against a new enemy with powerful alliances across the globe.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMDExZGMyOTMtMDgyYi00NGIwLWJhMTEtOTdkZGFjNmZiMTEwXkEyXkFqcGdeQXVyMjM4NTM5NDY@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "avatar-the-way-of-water",
+            "title": "Avatar: The Way of Water",
+            "year": 2022,
+            "rating": 7.6,
+            "genre": ["Action", "Adventure", "Fantasy"],
+            "description": "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. When a familiar threat returns, Jake must work with Neytiri and the army of the Na'vi race to protect their home.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYjhiNjBlODctY2ZiOC00YjVlLWFlNzAtNTVhNzM1YjI1NzMxXkEyXkFqcGdeQXVyMjQxNTE1MDA@._V1_FMjpg_UX1000_.jpg"
+        },
+        {
+            "id": "top-gun-maverick",
+            "title": "Top Gun: Maverick",
+            "year": 2022,
+            "rating": 8.3,
+            "genre": ["Action", "Drama"],
+            "description": "After more than thirty years of service as one of the Navy's top aviators, Pete Mitchell is where he belongs, pushing the envelope as a courageous test pilot.",
+            "image": "https://m.media-amazon.com/images/M/MV5BZWYzOGEwNTgtNWU3NS00ZTQ0LWJkODUtMmVhMjIwMjA1ZmQwXkEyXkFqcGdeQXVyMjkwOTAyMDU@.V1_FMjpg_UX1000.jpg"
+        }
+    ],
+    "topRatedMovies": [
+        {
+            "id": "the-shawshank-redemption",
+            "title": "The Shawshank Redemption",
+            "year": 1994,
+            "rating": 9.3,
+            "genre": ["Drama"],
+            "description": "Over the course of several years, two convicts form a friendship, seeking consolation and, eventually, redemption through basic compassion.",
+            "image": "shawshank.jpg"
+        },
+        {
+            "id": "the-godfather",
+            "title": "The Godfather",
+            "year": 1972,
+            "rating": 9.2,
+            "genre": ["Crime", "Drama"],
+            "description": "The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant son.",
+            "image": "https://m.media-amazon.com/images/M/MV5BM2MyNjYxNmUtYTAwNi00MTYxLWJmNWYtYzZlODY3ZTk3OTFlXkEyXkFqcGdeQXVyNzkwMjQ5NzM@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "pulp-fiction",
+            "title": "Pulp Fiction",
+            "year": 1994,
+            "rating": 8.9,
+            "genre": ["Crime", "Drama"],
+            "description": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+            "image": "https://m.media-amazon.com/images/M/MV5BNGNhMDIzZTUtNTBlZi00MTRlLWFjM2ItYzViMjE3YzI5MjljXkEyXkFqcGdeQXVyNzkwMjQ5NzM@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "fight-club",
+            "title": "Fight Club",
+            "year": 1999,
+            "rating": 8.8,
+            "genre": ["Drama"],
+            "description": "An insomniac office worker and a devil-may-care soapmaker form an underground fight club that evolves into something much, much more.",
+            "image": "https://m.media-amazon.com/images/M/MV5BNDIzNDU0YzEtYzE5Ni00ZjlkLTk5ZjgtNjM3NWE4YzA3Nzk3XkEyXkFqcGdeQXVyMjUzOTY1NTc@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "the-dark-knight",
+            "title": "The Dark Knight",
+            "year": 2008,
+            "rating": 9.0,
+            "genre": ["Action", "Crime", "Drama"],
+            "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham, Batman must accept one of the greatest psychological and physical tests of his ability to fight injustice.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMTMxNTMwODM0NF5BMl5BanBnXkFtZTcwODAyMTk2Mw@@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "inception",
+            "title": "Inception",
+            "year": 2010,
+            "rating": 8.8,
+            "genre": ["Action", "Adventure", "Sci-Fi"],
+            "description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a C.E.O.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMjAxMzY3NjcxNF5BMl5BanBnXkFtZTcwNTI5OTM0Mw@@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "interstellar",
+            "title": "Interstellar",
+            "year": 2014,
+            "rating": 8.6,
+            "genre": ["Adventure", "Drama", "Sci-Fi"],
+            "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival.",
+            "image": "https://m.media-amazon.com/images/M/MV5BZjdkOTU3MDktN2IxOS00OGEyLWFmMjktY2FiMmZkNWIyODZiXkEyXkFqcGdeQXVyMTMxODk2OTU@.V1_FMjpg_UX1000.jpg"
+        }
+    ],
+    "tvShows": [
+        {
+            "id": "breaking-bad",
+            "title": "Breaking Bad",
+            "year": "2008-2013",
+            "rating": 9.5,
+            "genre": ["Crime", "Drama", "Thriller"],
+            "description": "A chemistry teacher diagnosed with inoperable lung cancer turns to manufacturing and selling methamphetamine to secure his family's future.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYmQ4YWMxYjUtNjZmYi00MDQ1LWFjMjMtNjA5ZDdiYjdiODU5XkEyXkFqcGdeQXVyMTMzNDExODE5.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "game-of-thrones",
+            "title": "Game of Thrones",
+            "year": "2011-2019",
+            "rating": 9.2,
+            "genre": ["Action", "Adventure", "Drama"],
+            "description": "Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns after being dormant for millennia.",
+            "image": "https://m.media-amazon.com/images/M/MV5BYTRiNDQwYzAtMzVlZS00NTI5LWJjYjUtMzkwNTUzMWMxZTllXkEyXkFqcGdeQXVyNDIzMzcwNjc@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "stranger-things",
+            "title": "Stranger Things",
+            "year": "2016-Present",
+            "rating": 8.7,
+            "genre": ["Drama", "Fantasy", "Horror"],
+            "description": "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.",
+            "image": "https://m.media-amazon.com/images/M/MV5BMDZkYmVhNjMtNWU4MC00MDQxLWE3MjYtZGMzZWI1ZjhlOWJmXkEyXkFqcGdeQXVyMTkxNjUyNQ@@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "the-mandalorian",
+            "title": "The Mandalorian",
+            "year": "2019-Present",
+            "rating": 8.7,
+            "genre": ["Action", "Adventure", "Sci-Fi"],
+            "description": "The travels of a lone bounty hunter in the outer reaches of the galaxy, far from the authority of the New Republic.",
+            "image": "https://m.media-amazon.com/images/M/MV5BZDhlMzY0ZGItZTcyNS00ZTAxLWIyMmYtZGQ2ODg5OWZiYmJkXkEyXkFqcGdeQXVyODkzNTgxMDg@.V1_FMjpg_UX1000.jpg"
+        },
+        {
+            "id": "the-witcher",
+            "title": "The Witcher",
+            "year": "2019-Present",
+            "rating": 8.0,
+            "genre": ["Action", "Adventure", "Fantasy"],
+            "description": "Geralt of Rivia, a solitary monster hunter, struggles to find his place in a world where people often prove more wicked than beasts.",
+            "image": "witcher.jpg"
+        },
+        {
+            "id": "succession",
+            "title": "Succession",
+            "year": "2018-Present",
+            "rating": 8.8,
+            "genre": ["Drama"],
+            "description": "The Roy family controls one of the biggest media and entertainment conglomerates in the world. The series tracks their lives as they contemplate what the future will hold for them once their aging father begins to step back from the company.",
+            "image": "https://m.media-amazon.com/images/I/71vZ1nRKVYL._UF1000,1000_QL80_.jpg.jpg"
+        },
+        {
+            "id": "the-last-of-us",
+            "title": "The Last of Us",
+            "year": "2023-Present",
+            "rating": 8.8,
+            "genre": ["Action", "Adventure", "Drama"],
+            "description": "Joel and Ellie, a pair connected through the hardship of a post-apocalyptic world, must survive against infected creatures and hostile survivors.",
+            "image": "https://m.media-amazon.com/images/M/MV5BZGUzYTI3M2EtZmM0Yy00NGUyLWI4ODEtN2Q3ZGJlYzhhZjU3XkEyXkFqcGdeQXVyNTM0OTY1OQ@@._V1_FMjpg_UX1000_.jpg"
+        }
+    ]
+}

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineDhar - Movies & TV Shows</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">
+            <a href="index.html"><h1>CineDhar</h1></a>
+        </div>
+        <button class="hamburger" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="movies.html"><i class="fas fa-film"></i> Movies</a></li>
+            <li><a href="tvshows.html"><i class="fas fa-tv"></i> TV Shows</a></li>
+            <li><a href="toprated.html"><i class="fas fa-star"></i> Top Rated</a></li>
+            <!-- <li><a href="comingsoon.html"><i class="fas fa-clock"></i> Coming Soon</a></li> -->
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button class="auth-btn" id="loginBtn">Login</button>
+            <button class="auth-btn" id="registerBtn">Register</button>
+            <div class="user-profile" style="display: none;">
+                <img src="user-placeholder.jpg" alt="User Profile">
+                <span id="usernameDisplay"></span>
+                <button class="auth-btn" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    
+    <header class="header container">
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search movies or TV shows...">
+            <button><i class="fas fa-search"></i> Search</button>
+        </div>
+    </header>
+
+    <main class="container">
+       
+        <!-- <section class="featured-slider" id="most-viewed-slider">
+           
+            <div class="slider-controls">
+                <button class="prev-slide slider-prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="next-slide slider-next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="slider-indicators"></div>
+        </section> -->
+
+    
+        <section>
+            <h2>Popular Movies</h2>
+            <div class="sort-control">
+                <label for="sortpopularmovies">Sort by:</label>
+                <select id="sortpopularmovies">
+                    <option value="year-desc">Year (Newest First)</option>
+                    <option value="year-asc">Year (Oldest First)</option>
+                    <option value="rating-desc">Rating (Highest First)</option>
+                </select>
+            </div>
+            <div class="movies-grid" id="popular-movies"></div>
+        </section>
+
+       
+        <section>
+            <h2>Top Rated Movies</h2>
+            <div class="sort-control">
+                <label for="sorttopratedmovies">Sort by:</label>
+                <select id="sorttopratedmovies">
+                    <option value="rating-desc">Rating (Highest First)</option>
+                    <option value="year-desc">Year (Newest First)</option>
+                    <option value="year-asc">Year (Oldest First)</option>
+                </select>
+            </div>
+            <div class="movies-grid" id="top-rated-movies"></div>
+        </section>
+    </main>
+
+ 
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Login to CineDhar</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <p class="register-prompt">Don't have an account? <button type="button" id="switchToRegisterBtn">Register</button></p>
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+    </div>
+
+    
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Register</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <input type="text" id="regUsername" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter email" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="register-btn">Register</button>
+                <p class="register-prompt">Already have an account? <button type="button" id="switchToLoginBtn">Login</button></p>
+                <p id="registerMessage"></p>
+            </form>
+        </div>
+    </div>
+
+   
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>About CineDhar</h3>
+                <p>Your go-to platform for movie and TV show reviews, ratings, and upcoming releases.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="movies.html">Movies</a></li>
+                    <li><a href="tvshows.html">TV Shows</a></li>
+                    <li><a href="toprated.html">Top Rated</a></li>
+                    <!-- <li><a href="comingsoon.html">Coming Soon</a></li> -->
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-envelope"></i> support@cinedhar.com</p>
+                <p><i class="fas fa-phone"></i> +1-800-CINEDHAR</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 CineDhar. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+        <script src="main.js"></script>
+        <!-- <script src="slider.js"></script> -->
+        <!-- // document.addEventListener('DOMContentLoaded', () => {
+        //     const hamburger = document.querySelector('.hamburger');
+        //     const navLinks = document.querySelector('.nav-links');
+        //     const links = document.querySelectorAll('.nav-links li a');
+        //     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+            
+        //     links.forEach(link => {
+        //         if (link.getAttribute('href') === currentPage) {
+        //             link.classList.add('active');
+        //         }
+        //     });
+
+           
+        //     hamburger.addEventListener('click', () => {
+        //         navLinks.classList.toggle('open');
+        //         hamburger.setAttribute('aria-expanded', navLinks.classList.contains('open'));
+        //     });
+
+            
+        //     links.forEach(link => {
+        //         link.addEventListener('click', () => {
+        //             navLinks.classList.remove('open');
+        //             hamburger.setAttribute('aria-expanded', 'false');
+        //         });
+        //     });
+
+           
+        //     const loginBtn = document.getElementById('loginBtn');
+        //     const registerBtn = document.getElementById('registerBtn');
+        //     const logoutBtn = document.getElementById('logoutBtn');
+        //     const userProfile = document.querySelector('.user-profile');
+        //     const usernameDisplay = document.getElementById('usernameDisplay');
+        //     const loginModal = document.getElementById('loginModal');
+        //     const registerModal = document.getElementById('registerModal');
+        //     const closeButtons = document.querySelectorAll('.close-btn');
+
+           
+        //     loginBtn.addEventListener('click', () => {
+        //         if (window.location.pathname.includes('review.html')) {
+        //             localStorage.setItem('redirectAfterAuth', window.location.href);
+        //         }
+        //         loginModal.style.display = 'block';
+        //         document.getElementById('username').focus();
+        //     });
+
+        //     registerBtn.addEventListener('click', () => {
+        //         if (window.location.pathname.includes('review.html')) {
+        //             localStorage.setItem('redirectAfterAuth', window.location.href);
+        //         }
+        //         registerModal.style.display = 'block';
+        //         document.getElementById('regUsername').focus();
+        //     });
+
+        //     closeButtons.forEach(btn => {
+        //         btn.addEventListener('click', () => {
+        //             loginModal.style.display = 'none';
+        //             registerModal.style.display = 'none';
+        //         });
+        //     });
+
+           
+        //     document.addEventListener('keydown', (e) => {
+        //         if (e.key === 'Escape') {
+        //             loginModal.style.display = 'none';
+        //             registerModal.style.display = 'none';
+        //         }
+        //     });
+
+         
+        //     document.getElementById('switchToRegisterBtn').addEventListener('click', () => {
+        //         loginModal.style.display = 'none';
+        //         registerModal.style.display = 'block';
+        //         document.getElementById('regUsername').focus();
+        //     });
+
+        //     document.getElementById('switchToLoginBtn').addEventListener('click', () => {
+        //         registerModal.style.display = 'none';
+        //         loginModal.style.display = 'block';
+        //         document.getElementById('username').focus();
+        //     });
+
+    
+        //     function updateAuthUI() {
+        //         const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        //         const currentUser = localStorage.getItem('currentUser');
+        //         if (isLoggedIn && currentUser) {
+        //             loginBtn.style.display = 'none';
+        //             registerBtn.style.display = 'none';
+        //             logoutBtn.style.display = 'inline-block';
+        //             userProfile.style.display = 'flex';
+        //             usernameDisplay.textContent = currentUser;
+        //         } else {
+        //             loginBtn.style.display = 'inline-block';
+        //             registerBtn.style.display = 'inline-block';
+        //             logoutBtn.style.display = 'none';
+        //             userProfile.style.display = 'none';
+        //         }
+        //     }
+
+        //     document.getElementById('loginForm').addEventListener('submit', (e) => {
+        //         e.preventDefault();
+        //         const username = document.getElementById('username').value;
+        //         const password = document.getElementById('password').value;
+        //         const users = JSON.parse(localStorage.getItem('users') || '{}');
+        //         const loginMessage = document.getElementById('loginMessage');
+
+        //         if (users[username] && users[username].password === password) {
+        //             localStorage.setItem('isLoggedIn', 'true');
+        //             localStorage.setItem('currentUser', username);
+        //             loginMessage.innerHTML = '<span style="color: green;">Login successful! Redirecting...</span>';
+        //             loginMessage.style.display = 'block';
+        //             setTimeout(() => {
+        //                 loginModal.style.display = 'none';
+        //                 updateAuthUI();
+        //                 window.location.href = 'index.html';
+        //             }, 1000);
+        //         } else {
+        //             loginMessage.innerHTML = '<span style="color: red;">Invalid username or password.</span>';
+        //             loginMessage.style.display = 'block';
+        //         }
+        //     });
+
+        //     document.getElementById('registerForm').addEventListener('submit', (e) => {
+        //         e.preventDefault();
+        //         const username = document.getElementById('regUsername').value;
+        //         const email = document.getElementById('regEmail').value;
+        //         const password = document.getElementById('regPassword').value;
+        //         const confirmPassword = document.getElementById('confirmPassword').value;
+        //         const registerMessage = document.getElementById('registerMessage');
+        //         const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        //         if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        //             registerMessage.innerHTML = '<span style="color: red;">Username must be 3-20 characters (letters, numbers, underscores).</span>';
+        //             registerMessage.style.display = 'block';
+        //             return;
+        //         }
+        //         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        //             registerMessage.innerHTML = '<span style="color: red;">Invalid email format.</span>';
+        //             registerMessage.style.display = 'block';
+        //             return;
+        //         }
+        //         if (password.length < 6) {
+        //             registerMessage.innerHTML = '<span style="color: red;">Password must be at least 6 characters.</span>';
+        //             registerMessage.style.display = 'block';
+        //             return;
+        //         }
+        //         if (password !== confirmPassword) {
+        //             registerMessage.innerHTML = '<span style="color: red;">Passwords do not match.</span>';
+        //             registerMessage.style.display = 'block';
+        //             return;
+        //         }
+        //         if (users[username]) {
+        //             registerMessage.innerHTML = '<span style="color: red;">Username already exists.</span>';
+        //             registerMessage.style.display = 'block';
+        //             return;
+        //         }
+
+        //         users[username] = { email, password };
+        //         localStorage.setItem('users', JSON.stringify(users));
+        //         localStorage.setItem('isLoggedIn', 'true');
+        //         localStorage.setItem('currentUser', username);
+        //         registerMessage.innerHTML = '<span style="color: green;">Registration successful! Redirecting...</span>';
+        //         registerMessage.style.display = 'block';
+        //         setTimeout(() => {
+        //             registerModal.style.display = 'none';
+        //             updateAuthUI();
+        //             window.location.href = 'index.html';
+        //         }, 1000);
+        //     });
+
+        //     logoutBtn.addEventListener('click', () => {
+        //         localStorage.removeItem('isLoggedIn');
+        //         localStorage.removeItem('currentUser');
+        //         localStorage.removeItem('redirectAfterAuth');
+        //         updateAuthUI();
+        //     });
+
+            
+        //     async function fetchData() {
+        //         try {
+        //             const response = await fetch('data.json');
+        //             if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        //             return await response.json();
+        //         } catch (error) {
+        //             console.error('Error fetching data:', error);
+        //             return null;
+        //         }
+        //     }
+
+        //     function renderGrid(containerId, items) {
+        //         const container = document.getElementById(containerId);
+        //         if (!container) return;
+        //         container.innerHTML = '';
+        //         if (!items || items.length === 0) {
+        //             container.innerHTML = '<p>No items available.</p>';
+        //             return;
+        //         }
+        //         items.forEach(item => {
+        //             const card = document.createElement('div');
+        //             card.className = 'movie-card';
+        //             card.innerHTML = `
+        //                 <a href="review.html?id=${item.id}">
+        //                     <img src="${item.image}" alt="${item.title} poster" loading="lazy">
+        //                     <div class="movie-info">
+        //                         <h3>${item.title}</h3>
+        //                         <p>Year: ${item.year || item.releaseDate || 'N/A'}</p>
+        //                         <p>Rating: ${item.rating || 'N/A'}</p>
+        //                         <p>Genre: ${item.genre ? item.genre.join(', ') : 'N/A'}</p>
+        //                     </div>
+        //                 </a>
+        //             `;
+        //             container.appendChild(card);
+        //         });
+        //     }
+
+        //     function setupSearch(containerId, items) {
+        //         const searchInput = document.getElementById('searchInput');
+        //         if (!searchInput) return;
+        //         searchInput.addEventListener('input', () => {
+        //             const query = searchInput.value.toLowerCase();
+        //             const filteredItems = items.filter(item =>
+        //                 item.title.toLowerCase().includes(query)
+        //             );
+        //             renderGrid(containerId, filteredItems);
+        //         });
+        //     }
+
+        //     function setupSorting(containerId, items) {
+        //         const sortSelect = document.getElementById(`sort${containerId.replace(/-/g, '')}`);
+        //         if (!sortSelect) return;
+        //         sort的对select.addEventListener('change', () => {
+        //             const sortedItems = [...items];
+        //             if (sortSelect.value === 'year-asc') {
+        //                 sortedItems.sort((a, b) => (a.year || a.releaseDate || 0) - (b.year || b.releaseDate || 0));
+        //             } else if (sortSelect.value === 'year-desc') {
+        //                 sortedItems.sort((a, b) => (b.year || b.releaseDate || 0) - (a.year || a.releaseDate || 0));
+        //             } else if (sortSelect.value === 'rating-desc') {
+        //                 sortedItems.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        //             }
+        //             renderGrid(containerId, sortedItems);
+        //         });
+        //     }
+
+        //     async function loadPageContent() {
+        //         const data = await fetchData();
+        //         if (!data) {
+        //             console.error('Failed to load data.json');
+        //             return;
+        //         }
+
+        //         if (window.location.pathname.includes('movies.html')) {
+        //             renderGrid('moviesGrid', data.popularMovies);
+        //             setupSearch('moviesGrid', data.popularMovies);
+        //             setupSorting('moviesGrid', data.popularMovies);
+        //         } else if (window.location.pathname.includes('tvshows.html')) {
+        //             renderGrid('tvShowsGrid', data.tvShows);
+        //             setupSearch('tvShowsGrid', data.tvShows);
+        //             setupSorting('tvShowsGrid', data.tvShows);
+        //         } else if (window.location.pathname.includes('toprated.html')) {
+        //             renderGrid('topRatedGrid', data.topRatedMovies);
+        //             setupSearch('topRatedGrid', data.topRatedMovies);
+        //             setupSorting('topRatedGrid', data.topRatedMovies);
+        //         } else if (window.location.pathname.includes('index.html')) {
+        //             renderGrid('popular-movies', data.popularMovies);
+        //             renderGrid('top-rated-movies', data.topRatedMovies);
+        //             setupSearch('popular-movies', data.popularMovies);
+        //             setupSearch('top-rated-movies', data.topRatedMovies);
+        //             setupSorting('popular-movies', data.popularMovies);
+        //             setupSorting('top-rated-movies', data.topRatedMovies);
+
+        //             const slider = $('#most-viewed-slider');
+        //             if (slider && data.mostViewed) {
+        //                 slider.empty();
+        //                 data.mostViewed.forEach(item => {
+        //                     slider.append(`
+        //                         <div class="slide" style="background-image: url('${item.image}');">
+        //                             <div class="slide-content">
+        //                                 <h2>${item.title}</h2>
+        //                                 <div class="rating">
+        //                                     <i class="fas fa-star"></i>
+        //                                     <span>${item.rating || 'N/A'}/10</span>
+        //                                 </div>
+        //                                 <p>${item.description}</p>
+        //                                 <a href="review.html?id=${item.id}" class="watch-trailer">View Details</a>
+        //                             </div>
+        //                         </div>
+        //                     `);
+        //                 });
+        //                 slider.slick({
+        //                     dots: true,
+        //                     infinite: true,
+        //                     speed: 500,
+        //                     slidesToShow: 1,
+        //                     slidesToScroll: 1,
+        //                     autoplay: true,
+        //                     autoplaySpeed: 5000,
+        //                     arrows: true,
+        //                     prevArrow: '.slider-prev',
+        //                     nextArrow: '.slider-next',
+        //                     appendDots: '.slider-indicators',
+        //                     customPaging: function(slider, i) {
+        //                         return '<button type="button" class="slider-indicator"></button>';
+        //                     },
+        //                     responsive: [
+        //                         {
+        //                             breakpoint: 768,
+        //                             settings: {
+        //                                 arrows: false,
+        //                                 dots: true
+        //                             }
+        //                         }
+        //                     ]
+        //                 });
+        //             }
+        //         }
+        //     }
+
+            
+        //     updateAuthUI();
+        //     loadPageContent();
+        // }); -->
+</body>
+</html>
